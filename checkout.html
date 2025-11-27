@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Akmenswear</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>Akmenswear</h1>
+                </a>
+            </div>
+            <nav class="nav-right">
+                <a href="signin.html" class="nav-icon" title="Sign In">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" class="nav-icon cart-icon" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+        <div class="container">
+            <div class="checkout-container">
+                <div class="checkout-steps">
+                    <div class="step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-text">Shipping</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Payment</span>
+                    </div>
+                </div>
+
+                <div class="checkout-content">
+                    <form id="shippingForm" class="checkout-form active" data-step="1">
+                        <h2>Shipping Information</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="country">Country</label>
+                                <select id="country" required>
+                                    <option value="">Select Country</option>
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="IN">India</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="state">State/Province</label>
+                                <input type="text" id="state" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="postalCode">Postal Code</label>
+                                <input type="text" id="postalCode" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <a href="cart.html" class="btn btn-back">Back to Cart</a>
+                            <button type="button" class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+                        </div>
+                    </form>
+
+                    <div id="paymentForm" class="checkout-form" data-step="2" style="display: none;">
+                        <h2>Complete Your Payment</h2>
+                        <div class="payment-instructions">
+                            <h3>Payment Instructions</h3>
+                            <p>Please make the payment using the following UPI ID:</p>
+                            <div class="upi-details">
+                                <div class="upi-id">
+                                    <span>UPI ID:</span>
+                                    <strong id="upiIdDisplay"></strong>
+                                    <button class="btn-copy" onclick="copyUpiId()">
+                                        <i class="far fa-copy"></i> Copy UPI ID
+                                    </button>
+                                </div>
+                                <div class="payment-note">
+                                    <p><i class="fas fa-info-circle"></i> Please complete the payment using the UPI ID above.</p>
+                                    <p><i class="fas fa-receipt"></i> Transaction ID: <span id="transactionId"></span></p>
+                                    <div class="form-group" style="margin: 15px 0;">
+                                        <label for="manualTransactionId">Enter Transaction ID from UPI App:</label>
+                                        <input type="text" id="manualTransactionId" class="form-control" placeholder="Enter UPI Transaction ID" required>
+                                        <small class="form-text text-muted">Please enter the transaction ID from your UPI payment confirmation.</small>
+                                    </div>
+                                    <p><i class="fas fa-check-circle"></i> Your order will be processed after payment confirmation.</p>
+                                </div>
+                            </div>
+                            <div class="payment-amount">
+                                <h4>Amount to Pay: <span id="paymentAmount"></span></h4>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-back" id="backToShipping">Back to Shipping</button>
+                                <button type="button" class="btn btn-primary" id="confirmPayment">Confirm Payment</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Akmenswear. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+    <style>
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #333;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .upi-details {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .upi-id {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .btn-copy {
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+        }
+        
+        .btn-copy:hover {
+            background: #0056b3;
+        }
+        
+        .payment-note {
+            margin-top: 20px;
+            color: #6c757d;
+        }
+        
+        .payment-note i {
+            margin-right: 8px;
+            color: #28a745;
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AK Menswear - Home</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo reveal">
+                <i class="fas fa-gem"></i>
+                <div>
+                    <p class="logo-eyebrow">Premium Clothings</p>
+                    <h1>Akmenswear</h1>
+                </div>
+            </div>
+            <nav class="nav-right">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <a href="signin.html" class="nav-icon" title="Sign In">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </a>
+                <a href="cart.html" class="nav-icon cart-icon" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Slider -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                <div class="container hero-content">
+                    <div class="slide-content">
+                        <p class="eyebrow">Summer Collection 2025</p>
+                        <h2>Fresh Styles for Every Occasion</h2>
+                        <p>Discover our latest summer collection with up to 40% off on selected items.</p>
+                        <a href="#collections" class="btn primary">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1445205170230-053b83016042?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                <div class="container hero-content">
+                    <div class="slide-content">
+                        <p class="eyebrow">New Arrivals</p>
+                        <h2>Trending This Season</h2>
+                        <p>Be the first to explore our new arrivals. Limited stock available!</p>
+                        <a href="#collections" class="btn primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                <div class="container hero-content">
+                    <div class="slide-content">
+                        <p class="eyebrow">Exclusive Deals</p>
+                        <h2>Up to 50% Off</h2>
+                        <p>Don't miss our biggest sale of the season. Limited time offer!</p>
+                        <a href="#collections" class="btn primary">Shop Sale</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button class="slider-arrow prev">❮</button>
+                <div class="slider-dots"></div>
+                <button class="slider-arrow next">❯</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- WhatsApp Floating Button -->
+    <a href="https://chat.whatsapp.com/Ji7obarjtngJrNER0uTmEk" class="whatsapp-float" target="_blank" title="Contact Us">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Product Categories -->
+    <section id="collections" class="categories">
+        <div class="container">
+            <h2 class="section-title reveal">Shop by Category</h2>
+            <div class="category-grid">
+                <a href="products.html?category=shirt" class="category-card reveal hover-lift" style="animation-delay: 0.1s">
+                    <div class="category-icon">
+                        <i class="fas fa-shirt"></i>
+                    </div>
+                    <h3>Shirts</h3>
+                    <p>Crisp office-ready cotton and linen shirts.</p>
+                </a>
+                <a href="products.html?category=tshirt" class="category-card reveal hover-lift" style="animation-delay: 0.2s">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>T-Shirts</h3>
+                    <p>Graphic tees and basics for everyday comfort.</p>
+                </a>
+                <a href="products.html?category=jean" class="category-card reveal hover-lift" style="animation-delay: 0.3s">
+                    <div class="category-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Jeans</h3>
+                    <p>Slim, classic, and relaxed fits in premium denim.</p>
+                </a>
+                <a href="products.html?category=trackpant" class="category-card reveal hover-lift" style="animation-delay: 0.4s">
+                    <div class="category-icon">
+                        <i class="fas fa-person-running"></i>
+                    </div>
+                    <h3>Track Pants</h3>
+                    <p>Breathable athleisure with stretch waistlines.</p>
+                </a>
+                <a href="products.html?category=shorts" class="category-card reveal hover-lift" style="animation-delay: 0.5s">
+                    <div class="category-icon">
+                        <i class="fas fa-person-walking"></i>
+                    </div>
+                    <h3>Shorts</h3>
+                    <p>Lightweight shorts perfect for summer days.</p>
+                </a>
+                <a href="products.html?category=combo" class="category-card reveal hover-lift" style="animation-delay: 0.6s">
+                    <div class="category-icon">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3>Combos</h3>
+                    <p>Mix-and-match sets curated to save more.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="featured">
+        <div class="container">
+            <div class="featured-grid">
+                <div class="featured-copy">
+                    <p class="eyebrow">Editor's Picks</p>
+                    <h2>Layer-ready bundles</h2>
+                    <p>Pair a soft crew neck tee with stretch jeans and a breathable overshirt. Finish the look with minimalist sneakers for any day of the week.</p>
+                    <ul class="featured-list">
+                        <li>Premium fabrics sourced sustainably</li>
+                        <li>Available in inclusive sizing (S-3XL)</li>
+                        <li>Free shipping over ₹999</li>
+                    </ul>
+                    <a class="btn primary" href="products.html?category=combo">Shop combos</a>
+                </div>
+                <div class="featured-card">
+                    <p class="featured-price">₹1,699</p>
+                    <p>Combo bundle</p>
+                    <p class="featured-note">Shirt + T-Shirt + Jeans</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AK Menswear. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

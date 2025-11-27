@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Akmenswear</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .order-confirmation {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .order-details {
+            text-align: left;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .order-details h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            width: 150px;
+            color: #6c757d;
+        }
+        
+        .detail-value {
+            flex: 1;
+        }
+        
+        .order-actions {
+            margin-top: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+            border: 1px solid #007bff;
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #007bff;
+            border: 1px solid #007bff;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>Akmenswear</h1>
+                </a>
+            </div>
+            <nav class="nav-right">
+                <a href="signin.html" class="nav-icon" title="Sign In">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" class="nav-icon cart-icon" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="order-confirmation-page">
+        <div class="container">
+            <div class="order-confirmation">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h1>Thank You for Your Order!</h1>
+                <p>Your order has been placed successfully and is being processed.</p>
+                
+                <div class="order-details">
+                    <h3>Order Information</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">Order Number:</div>
+                        <div class="detail-value" id="orderId">-</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Transaction ID:</div>
+                        <div class="detail-value" id="transactionId">-</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Date:</div>
+                        <div class="detail-value" id="orderDate">-</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Status:</div>
+                        <div class="detail-value"><span class="status-badge" id="orderStatus">Processing</span></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Payment Method:</div>
+                        <div class="detail-value">UPI (chelliahaacr2801-3@oksbi)</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Amount Paid:</div>
+                        <div class="detail-value" id="orderTotal">-</div>
+                    </div>
+                </div>
+                
+                <p>We've sent an order confirmation email with details and tracking information.</p>
+                
+                <div class="order-actions">
+                    <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+                    <a href="orders.html" class="btn btn-outline">View My Orders</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Akmenswear. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get order ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('orderId');
+            
+            // In a real app, you would fetch the order details from your backend
+            // For demo purposes, we'll use the order from localStorage
+            const order = JSON.parse(localStorage.getItem('currentOrder')) || {
+                orderId: orderId || 'N/A',
+                transactionId: 'TXN' + Date.now().toString().slice(-8),
+                date: new Date().toISOString(),
+                status: 'Processing',
+                total: '₹0.00'
+            };
+            
+            // Update the UI with order details
+            document.getElementById('orderId').textContent = order.orderId || 'N/A';
+            document.getElementById('transactionId').textContent = order.transactionId || 'N/A';
+            document.getElementById('orderStatus').textContent = order.status || 'Processing';
+            
+            // Format the date
+            if (order.date) {
+                const orderDate = new Date(order.date);
+                document.getElementById('orderDate').textContent = orderDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+            
+            // Calculate and display order total
+            if (order.items) {
+                const subtotal = order.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const shipping = subtotal >= 50 ? 0 : 5.99;
+                const total = subtotal + shipping;
+                document.getElementById('orderTotal').textContent = `₹${total.toFixed(2)}`;
+            } else {
+                document.getElementById('orderTotal').textContent = '₹0.00';
+            }
+            
+            // Update cart count
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                // Clear cart after successful order
+                localStorage.removeItem('cart');
+                cartCount.textContent = '0';
+            }
+        });
+    </script>
+</body>
+</html>

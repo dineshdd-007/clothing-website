@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - AK Menswear</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <div>
+                    <p class="logo-eyebrow">Premium Clothings</p>
+                    <h1>AK Menswear</h1>
+                </div>
+            </div>
+            <nav class="nav-right">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <a href="signin.html" class="nav-icon" title="Sign In">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </a>
+                <a href="index.html" class="nav-icon" title="Home">
+                    <i class="fas fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="cart.html" class="nav-icon cart-icon active" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <div class="container">
+            <div class="page-heading">
+                <p class="eyebrow">Order basket</p>
+                <h1>Your Shopping Cart</h1>
+                <p>Review your picks, adjust quantities, and finish checkout when ready.</p>
+            </div>
+            <div class="cart-container">
+                <div class="cart-items" id="cartItems">
+                    <!-- Placeholder to be replaced at runtime -->
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80" alt="Sample Shirt">
+                        <div class="cart-item-info">
+                            <div>
+                                <h3>Oxford Shirt</h3>
+                                <p>Size: M · Blue</p>
+                            </div>
+                            <div class="cart-item-controls">
+                                <div class="quantity-control">
+                                    <button class="qty-btn" data-action="decrease">-</button>
+                                    <span class="qty-value">1</span>
+                                    <button class="qty-btn" data-action="increase">+</button>
+                                </div>
+                                <p class="cart-price">₹1,299</p>
+                                <button class="link-btn remove-item">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shipping">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                    <button class="btn btn-checkout" id="checkoutBtn" disabled>Proceed to Checkout</button>
+                    <p class="summary-note">Need help? <a href="mailto:support@fashionstore.com">Contact support</a></p>
+                </div>
+            </div>
+            <div class="cart-info-grid">
+                <article class="info-card">
+                    <h3>Delivery timeline</h3>
+                    <p>Metro cities: 2-3 days · Rest of India: 4-6 days. Get SMS & WhatsApp tracking updates.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Need help with sizing?</h3>
+                    <p>Chat with a stylist from 10am-9pm IST or email <a href="mailto:sizing@fashionstore.com">sizing@fashionstore.com</a>.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Easy exchanges</h3>
+                    <p>30-day no-questions-asked exchanges on shirts, tees, jeans, track pants, and combos.</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AK Menswear. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
